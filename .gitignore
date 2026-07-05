@@ -1,0 +1,48 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*secret*
+*password*
+*credential*
+
+# Data, logs, and generated outputs
+data/
+logs/
+reports/
+notebooks/
+tests_tmp/
+*.log
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE / agent guidance files
+.cursor/
+.claude/
+.agents/
+.ace-tool/
+agent-transcripts/
+AGENTS.md
+CLAUDE.md
+*.mdc
+
+# OS
+.DS_Store
+Thumbs.db

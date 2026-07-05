@@ -1,0 +1,77 @@
+{
+  "device_type": "chp",
+  "num_features": 24,
+  "num_samples": 620931,
+  "metrics": {
+    "train": {
+      "r2": 0.9997111784256763,
+      "mae": 0.13516448875259793,
+      "rmse": 0.21481383626163936,
+      "mape": 0.3594252177888331
+    },
+    "val": {
+      "r2": 0.995934919623742,
+      "mae": 0.20960005681745883,
+      "rmse": 0.3047504342445863,
+      "mape": 0.6329905191868889
+    },
+    "test": {
+      "r2": 0.9965089532440289,
+      "mae": 0.29700359557031647,
+      "rmse": 0.4462236152418044,
+      "mape": 0.8964172843827587
+    }
+  },
+  "feature_importance": {
+    "ft_ch": 2376,
+    "freq_sum_active": 1764,
+    "freq_chp1": 935,
+    "freq_chp2": 857,
+    "freq_mean_active": 773,
+    "te_chs": 725,
+    "pt_chp2_3": 546,
+    "delta_p_ch": 528,
+    "dp_chp2": 518,
+    "te_chr": 499,
+    "pt_chp1_3": 458,
+    "pt_chp2_2": 421,
+    "pt_chp2_1": 308,
+    "delta_t_ch": 302,
+    "pt_chs": 297,
+    "valve_ch_bp": 281,
+    "freq_max_active": 277,
+    "dp_chp1": 267,
+    "pt_chp1_2": 256,
+    "pt_chp1_1": 254,
+    "pt_chr": 119,
+    "run_count_chp": 32,
+    "run_flag_chp1": 1,
+    "run_flag_chp2": 0
+  },
+  "feature_cols": [
+    "freq_chp1",
+    "freq_chp2",
+    "pt_chp1_1",
+    "pt_chp1_2",
+    "pt_chp1_3",
+    "pt_chp2_1",
+    "pt_chp2_2",
+    "pt_chp2_3",
+    "ft_ch",
+    "te_chs",
+    "te_chr",
+    "pt_chs",
+    "pt_chr",
+    "valve_ch_bp",
+    "run_flag_chp1",
+    "run_flag_chp2",
+    "run_count_chp",
+    "freq_sum_active",
+    "freq_mean_active",
+    "freq_max_active",
+    "delta_t_ch",
+    "delta_p_ch",
+    "dp_chp1",
+    "dp_chp2"
+  ]
+}

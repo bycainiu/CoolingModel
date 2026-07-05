@@ -1,0 +1,79 @@
+{
+  "device_type": "ct",
+  "num_features": 25,
+  "num_samples": 620726,
+  "metrics": {
+    "train": {
+      "r2": 0.9900467913847915,
+      "mae": 2.2940085160762655,
+      "rmse": 3.530692089938707,
+      "mape": 4.794990684799908
+    },
+    "val": {
+      "r2": 0.9895431030620854,
+      "mae": 2.1921565619198695,
+      "rmse": 2.7080385980208392,
+      "mape": 4.521530219341228
+    },
+    "test": {
+      "r2": 0.9775666172445149,
+      "mae": 3.6978331108271685,
+      "rmse": 6.2341101075760506,
+      "mape": 7.842970319326449
+    }
+  },
+  "feature_importance": {
+    "ft_cw": 5,
+    "ts_out": 5,
+    "level_ct2": 4,
+    "level_ct1": 3,
+    "te_cwr": 3,
+    "freq_ct1": 2,
+    "freq_sum_active": 2,
+    "q_rej_proxy": 2,
+    "temp_ct2": 1,
+    "te_out": 1,
+    "freq_mean_active": 1,
+    "freq_max_active": 1,
+    "freq_ct2": 0,
+    "temp_ct1": 0,
+    "valve_ct1_ac1": 0,
+    "valve_ct1_ac2": 0,
+    "valve_ct2_ac1": 0,
+    "valve_ct2_ac2": 0,
+    "te_cws": 0,
+    "ht_out": 0,
+    "run_flag_ct1": 0,
+    "run_flag_ct2": 0,
+    "run_count_ct": 0,
+    "tower_level_mean": 0,
+    "tower_basin_temp_mean": 0
+  },
+  "feature_cols": [
+    "freq_ct1",
+    "freq_ct2",
+    "level_ct1",
+    "level_ct2",
+    "temp_ct1",
+    "temp_ct2",
+    "valve_ct1_ac1",
+    "valve_ct1_ac2",
+    "valve_ct2_ac1",
+    "valve_ct2_ac2",
+    "te_cws",
+    "te_cwr",
+    "ft_cw",
+    "te_out",
+    "ht_out",
+    "ts_out",
+    "run_flag_ct1",
+    "run_flag_ct2",
+    "run_count_ct",
+    "freq_sum_active",
+    "freq_mean_active",
+    "freq_max_active",
+    "tower_level_mean",
+    "tower_basin_temp_mean",
+    "q_rej_proxy"
+  ]
+}

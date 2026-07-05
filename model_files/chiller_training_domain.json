@@ -1,0 +1,398 @@
+{
+  "run_status_mc1": {
+    "min": 0.0,
+    "max": 5.0
+  },
+  "freq_mc1": {
+    "min": 0.0,
+    "max": 194.9
+  },
+  "guide_vane_mc1": {
+    "min": 0.0,
+    "max": 100.0
+  },
+  "ctrl_temp_mc1": {
+    "min": 12.0,
+    "max": 20.0
+  },
+  "target_temp_mc1": {
+    "min": 12.0,
+    "max": 20.0
+  },
+  "set_temp_mc1": {
+    "min": 12.0,
+    "max": 20.0
+  },
+  "load_limit_mc1": {
+    "min": 100.0,
+    "max": 100.0
+  },
+  "cond_out_temp_mc1": {
+    "min": 3.7,
+    "max": 42.1
+  },
+  "cond_in_temp_mc1": {
+    "min": 3.6,
+    "max": 38.5
+  },
+  "cond_td_mc1": {
+    "min": -12.5,
+    "max": 5.6
+  },
+  "cond_sat_temp_mc1": {
+    "min": 3.6,
+    "max": 45.0
+  },
+  "cond_press_mc1": {
+    "min": 233.0,
+    "max": 1060.0
+  },
+  "evap_out_temp_mc1": {
+    "min": 10.8,
+    "max": 23.3
+  },
+  "evap_in_temp_mc1": {
+    "min": 0.0,
+    "max": 23.2
+  },
+  "evap_td_mc1": {
+    "min": -6.0,
+    "max": 20.0
+  },
+  "evap_sat_temp_mc1": {
+    "min": 1.1,
+    "max": 21.2
+  },
+  "evap_press_mc1": {
+    "min": 205.0,
+    "max": 493.0
+  },
+  "discharge_temp_mc1": {
+    "min": 13.82,
+    "max": 55.3
+  },
+  "suction_temp_mc1": {
+    "min": -40.0,
+    "max": 0.0
+  },
+  "discharge_sh_mc1": {
+    "min": -0.5,
+    "max": 16.0
+  },
+  "suction_sh_mc1": {
+    "min": -13.6,
+    "max": -13.6
+  },
+  "hot_gas_valve_mc1": {
+    "min": 0.0,
+    "max": 100.0
+  },
+  "level_valve_mc1": {
+    "min": 0.0,
+    "max": 0.0
+  },
+  "level_feedback_mc1": {
+    "min": 92.0,
+    "max": 341.0
+  },
+  "oil_temp_mc1": {
+    "min": 0.0,
+    "max": 39.6
+  },
+  "oil_press_mc1": {
+    "min": 0.0,
+    "max": 788.0
+  },
+  "winding_temp_mc1": {
+    "min": -40.0,
+    "max": 34.0
+  },
+  "restart_wait_mc1": {
+    "min": 0.0,
+    "max": 811.0
+  },
+  "run_status_mc2": {
+    "min": 0.0,
+    "max": 5.0
+  },
+  "freq_mc2": {
+    "min": 0.0,
+    "max": 165.9
+  },
+  "guide_vane_mc2": {
+    "min": 24.1,
+    "max": 100.0
+  },
+  "ctrl_temp_mc2": {
+    "min": 12.0,
+    "max": 15.0
+  },
+  "target_temp_mc2": {
+    "min": 12.0,
+    "max": 15.4
+  },
+  "set_temp_mc2": {
+    "min": 12.0,
+    "max": 15.4
+  },
+  "load_limit_mc2": {
+    "min": 100.0,
+    "max": 100.0
+  },
+  "cond_out_temp_mc2": {
+    "min": 11.5,
+    "max": 37.4
+  },
+  "cond_in_temp_mc2": {
+    "min": 13.7,
+    "max": 32.3
+  },
+  "cond_td_mc2": {
+    "min": -12.3,
+    "max": 5.5
+  },
+  "cond_sat_temp_mc2": {
+    "min": 12.8,
+    "max": 39.1
+  },
+  "cond_press_mc2": {
+    "min": 354.0,
+    "max": 891.0
+  },
+  "evap_out_temp_mc2": {
+    "min": 11.14,
+    "max": 20.34
+  },
+  "evap_in_temp_mc2": {
+    "min": 12.5,
+    "max": 21.5
+  },
+  "evap_td_mc2": {
+    "min": -2.6,
+    "max": 2.9
+  },
+  "evap_sat_temp_mc2": {
+    "min": 9.6,
+    "max": 20.4
+  },
+  "evap_press_mc2": {
+    "min": 309.0,
+    "max": 478.0
+  },
+  "discharge_temp_mc2": {
+    "min": 26.1,
+    "max": 54.6
+  },
+  "suction_temp_mc2": {
+    "min": -40.0,
+    "max": -40.0
+  },
+  "discharge_sh_mc2": {
+    "min": 9.7,
+    "max": 26.4
+  },
+  "suction_sh_mc2": {
+    "min": -13.6,
+    "max": -13.6
+  },
+  "hot_gas_valve_mc2": {
+    "min": 0.0,
+    "max": 100.0
+  },
+  "level_valve_mc2": {
+    "min": 0.0,
+    "max": 0.0
+  },
+  "level_feedback_mc2": {
+    "min": 114.0,
+    "max": 332.0
+  },
+  "oil_temp_mc2": {
+    "min": 15.68,
+    "max": 39.7
+  },
+  "oil_press_mc2": {
+    "min": 160.0,
+    "max": 864.8
+  },
+  "winding_temp_mc2": {
+    "min": 1.7,
+    "max": 28.8
+  },
+  "restart_wait_mc2": {
+    "min": 0.0,
+    "max": 133.0
+  },
+  "ft_ch": {
+    "min": -0.137445,
+    "max": 366.324
+  },
+  "ft_cw": {
+    "min": 0.8658808,
+    "max": 553.4344
+  },
+  "te_chs": {
+    "min": 11.4974,
+    "max": 23.9986
+  },
+  "te_chr": {
+    "min": 15.5462,
+    "max": 23.933
+  },
+  "te_cws": {
+    "min": 4.09847,
+    "max": 41.4572
+  },
+  "te_cwr": {
+    "min": 3.05859,
+    "max": 36.60366
+  },
+  "pt_chs": {
+    "min": 2.73298,
+    "max": 6.39045
+  },
+  "pt_chr": {
+    "min": 1.82874,
+    "max": 4.68324
+  },
+  "pt_cws": {
+    "min": 2.54562,
+    "max": 3.20463
+  },
+  "pt_cwr": {
+    "min": 1.91265,
+    "max": 2.597848
+  },
+  "te_ch1_ch_s": {
+    "min": 10.8893,
+    "max": 23.1531
+  },
+  "pt_ch1_ch_s": {
+    "min": 2.95723,
+    "max": 5.36323
+  },
+  "te_ch1_ch_r": {
+    "min": 9.82006,
+    "max": 23.1124
+  },
+  "pt_ch1_ch_r": {
+    "min": 3.02885,
+    "max": 5.93327
+  },
+  "te_ch1_cw_s": {
+    "min": 3.79555,
+    "max": 41.6742
+  },
+  "pt_ch1_cw_s": {
+    "min": -0.0130211,
+    "max": 3.54462
+  },
+  "te_ch1_cw_r": {
+    "min": 3.56045,
+    "max": 38.37102
+  },
+  "pt_ch1_cw_r": {
+    "min": -0.0217018,
+    "max": 4.13057
+  },
+  "te_ch2_ch_s": {
+    "min": 11.30978,
+    "max": 20.45886
+  },
+  "pt_ch2_ch_s": {
+    "min": -0.0188082,
+    "max": 5.3466
+  },
+  "te_ch2_ch_r": {
+    "min": 12.5961,
+    "max": 21.6136
+  },
+  "pt_ch2_ch_r": {
+    "min": -0.02604215,
+    "max": 4.00036
+  },
+  "te_ch2_cw_s": {
+    "min": 10.4756,
+    "max": 37.5373
+  },
+  "pt_ch2_cw_s": {
+    "min": -0.0383398,
+    "max": 3.3833059999999997
+  },
+  "te_ch2_cw_r": {
+    "min": 13.81182,
+    "max": 32.2972
+  },
+  "pt_ch2_cw_r": {
+    "min": 0.0108509,
+    "max": 5.63378
+  },
+  "valve_clr1_cw1": {
+    "min": 4.07813,
+    "max": 101.537
+  },
+  "valve_clr1_cw2": {
+    "min": -0.628447,
+    "max": 100.493
+  },
+  "valve_clr2_cw1": {
+    "min": 0.0,
+    "max": 100.163
+  },
+  "valve_clr2_cw2": {
+    "min": -0.189891,
+    "max": 100.05
+  },
+  "te_out": {
+    "min": 5.63839,
+    "max": 39.6944
+  },
+  "ht_out": {
+    "min": 6.30256,
+    "max": 100.09
+  },
+  "run_flag_mc1": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "run_flag_mc2": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "chiller_run_count": {
+    "min": 1.0,
+    "max": 2.0
+  },
+  "delta_t_ch": {
+    "min": -7.978540000000001,
+    "max": 12.435599999999999
+  },
+  "delta_t_cw": {
+    "min": -14.485979999999998,
+    "max": 1.7730999999999995
+  },
+  "q_chw": {
+    "min": -2299.2498948206667,
+    "max": 3324.9677555033327
+  },
+  "lift_mc1": {
+    "min": -0.20000000000000284,
+    "max": 33.1
+  },
+  "lift_mc2": {
+    "min": -0.20000000000000284,
+    "max": 27.000000000000004
+  },
+  "guide_vane_mean_active": {
+    "min": 0.0,
+    "max": 100.0
+  },
+  "freq_mean_active": {
+    "min": 0.0,
+    "max": 194.9
+  },
+  "plr_proxy": {
+    "min": -1.4321775317200596,
+    "max": 2.0710859327872075
+  }
+}

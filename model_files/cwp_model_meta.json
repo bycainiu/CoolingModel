@@ -1,0 +1,79 @@
+{
+  "device_type": "cwp",
+  "num_features": 25,
+  "num_samples": 620805,
+  "metrics": {
+    "train": {
+      "r2": 0.9996683619138012,
+      "mae": 0.16015849122233386,
+      "rmse": 0.24876638605164347,
+      "mape": 0.3976560666745462
+    },
+    "val": {
+      "r2": 0.9845959478134698,
+      "mae": 0.317963087739324,
+      "rmse": 0.5346846935050324,
+      "mape": 0.8586953432401676
+    },
+    "test": {
+      "r2": 0.9563404938492863,
+      "mae": 0.7640773895127542,
+      "rmse": 1.2144244121331318,
+      "mape": 1.6559040301297365
+    }
+  },
+  "feature_importance": {
+    "ft_cw": 1270,
+    "freq_sum_active": 810,
+    "freq_cwp1": 584,
+    "te_cws": 540,
+    "freq_cwp2": 508,
+    "te_cwr": 489,
+    "freq_mean_active": 449,
+    "pt_cws": 427,
+    "cw_valve_open_sum": 421,
+    "delta_t_cw": 421,
+    "pt_cwp2_3": 295,
+    "pt_cwp2_2": 289,
+    "pt_cwp1_3": 245,
+    "pt_cwr": 211,
+    "dp_cwp1": 180,
+    "delta_p_cw": 177,
+    "freq_max_active": 128,
+    "dp_cwp2": 123,
+    "pt_cwp1_2": 110,
+    "valve_cw_bp": 107,
+    "pt_cwp2_1": 100,
+    "pt_cwp1_1": 82,
+    "run_count_cwp": 28,
+    "run_flag_cwp1": 0,
+    "run_flag_cwp2": 0
+  },
+  "feature_cols": [
+    "freq_cwp1",
+    "freq_cwp2",
+    "pt_cwp1_1",
+    "pt_cwp1_2",
+    "pt_cwp1_3",
+    "pt_cwp2_1",
+    "pt_cwp2_2",
+    "pt_cwp2_3",
+    "ft_cw",
+    "te_cws",
+    "te_cwr",
+    "pt_cws",
+    "pt_cwr",
+    "valve_cw_bp",
+    "cw_valve_open_sum",
+    "run_flag_cwp1",
+    "run_flag_cwp2",
+    "run_count_cwp",
+    "freq_sum_active",
+    "freq_mean_active",
+    "freq_max_active",
+    "delta_t_cw",
+    "delta_p_cw",
+    "dp_cwp1",
+    "dp_cwp2"
+  ]
+}

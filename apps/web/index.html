@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国移动大白楼机房设备灰箱建模系统</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-deep:#06111f;--bg-primary:#0a1a2e;--bg-card:#0e2240;--bg-card-hover:#132d52;
+  --bg-table-header:#0b1e38;--bg-row-odd:#0d1f3c;--bg-row-even:#091729;
+  --text-primary:#e8edf3;--text-secondary:#7a8da0;--text-muted:#4a5f78;
+  --accent-orange:#ff9500;--accent-blue:#3b8beb;--accent-cyan:#00d4ff;
+  --brand-blue:#0085d0;--brand-blue-dark:#0067a3;
+  --status-ok:#52c41a;--status-warn:#faad14;--status-err:#ff4d4f;
+  --border:#15304d;--radius:6px;
+}
+html,body{height:100%;font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:var(--bg-deep);color:var(--text-primary);font-size:14px;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+
+/* === Top Nav === */
+.top-nav{position:fixed;top:0;left:0;right:0;height:52px;background:linear-gradient(135deg,#06111f 0%,#0d2240 100%);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border);z-index:100}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-brand .logo{width:28px;height:28px;background:linear-gradient(135deg,var(--brand-blue) 0%,var(--brand-blue-dark) 100%);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;box-shadow:0 0 0 1px rgba(0,133,208,.25)}
+.nav-brand .title{font-size:16px;font-weight:600;letter-spacing:1px}
+.nav-brand .clock{font-size:13px;color:var(--text-secondary);margin-left:16px}
+.nav-tabs{display:flex;gap:4px}
+.nav-tabs .tab{padding:6px 18px;border-radius:4px;font-size:13px;color:var(--text-secondary);transition:all .2s}
+.nav-tabs .tab:hover{color:var(--text-primary);background:rgba(255,255,255,.05)}
+.nav-tabs .tab.active{color:#fff;background:var(--accent-orange);font-weight:500}
+
+/* === Main Layout === */
+.main{margin-top:52px;padding:20px 24px;min-height:calc(100vh - 52px)}
+.page{display:none}.page.active{display:block}
+
+/* === Overview === */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.page-header h2{font-size:18px;font-weight:600}
+.page-header .sub{font-size:13px;color:var(--text-secondary);margin-left:12px}
+.table-wrap{background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead{background:var(--bg-table-header)}
+th{padding:12px 14px;text-align:left;font-size:12px;font-weight:500;color:var(--text-secondary);letter-spacing:.3px;white-space:nowrap;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;font-size:13px;border-bottom:1px solid rgba(21,48,77,.5);white-space:nowrap}
+tbody tr{background:var(--bg-row-odd);transition:background .15s}
+tbody tr:nth-child(even){background:var(--bg-row-even)}
+tbody tr:hover{background:var(--bg-card-hover)}
+td.num{font-variant-numeric:tabular-nums;text-align:right;font-family:'SF Mono','Consolas',monospace}
+.status-badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:500}
+.status-badge.ok{background:rgba(82,196,26,.15);color:var(--status-ok)}
+.status-badge.warn{background:rgba(250,173,20,.15);color:var(--status-warn)}
+.status-badge.err{background:rgba(255,77,79,.15);color:var(--status-err)}
+.model-tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;margin-left:6px;font-weight:400}
+.model-tag.pump{background:rgba(0,212,255,.12);color:var(--accent-cyan)}
+.model-tag.tower{background:rgba(59,139,235,.12);color:var(--accent-blue)}
+.model-tag.chiller{background:rgba(255,149,0,.12);color:var(--accent-orange)}
+.action-btn{padding:4px 14px;border-radius:4px;font-size:12px;cursor:pointer;border:1px solid var(--accent-blue);color:var(--accent-blue);background:transparent;transition:all .2s}
+.action-btn:hover{background:var(--accent-blue);color:#fff}
+.page-actions{display:flex;align-items:center;gap:10px}
+.ghost-btn{padding:7px 16px;border-radius:4px;font-size:13px;cursor:pointer;border:1px solid var(--border);color:var(--text-primary);background:rgba(255,255,255,.04);transition:all .2s}
+.ghost-btn:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+
+/* === Device List === */
+.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.device-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.device-card .name{font-size:16px;font-weight:600}
+.device-card .meta{font-size:12px;color:var(--text-secondary)}
+.device-card .vals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.device-card .kv{background:rgba(255,255,255,.03);border:1px solid rgba(21,48,77,.55);border-radius:4px;padding:8px}
+.device-card .kv .k{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.device-card .kv .v{font-size:14px;font-family:'SF Mono','Consolas',monospace}
+.device-card .ops{display:flex;justify-content:flex-end}
+
+/* === Single Device Detail === */
+.realtime-list{display:flex;flex-direction:column;gap:8px}
+.realtime-kv{display:flex;justify-content:space-between;gap:10px}
+.realtime-kv .k{font-size:12px;color:var(--text-secondary)}
+.realtime-kv .v{font-size:13px;font-family:'SF Mono','Consolas',monospace}
+.realtime-time{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.realtime-params{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.realtime-params h4{margin-bottom:8px}
+.device-highlight{color:var(--accent-cyan)}
+
+/* === Detail Page === */
+.detail-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.back-btn{padding:6px 16px;border-radius:4px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;font-size:13px;transition:all .2s}
+.back-btn:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.detail-header h2{font-size:18px;font-weight:600}
+.detail-subtitle{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+.feature-tabs{display:flex;gap:6px;margin-left:auto;align-items:center}
+.feature-tabs .tabs-label{font-size:12px;color:var(--text-muted);margin-right:4px}
+.feature-tabs .ftab{padding:5px 16px;border-radius:4px;font-size:13px;cursor:pointer;border:none;font-weight:500;transition:all .2s}
+.feature-tabs .ftab.default{background:var(--accent-blue);color:#fff}
+.feature-tabs .ftab.active{background:var(--accent-orange);color:#fff}
+.feature-tabs .ftab:not(.active):not(.default){background:rgba(59,139,235,.15);color:var(--accent-blue)}
+.feature-tabs .ftab:not(.active):hover{opacity:.85}
+
+.detail-body{display:flex;gap:16px;min-height:520px}
+.chart-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.chart-box{background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);flex:1;min-height:380px;position:relative}
+.chart-legend{display:flex;gap:16px;padding:8px 16px 0;font-size:12px;color:var(--text-muted)}
+.chart-legend .leg-item{display:flex;align-items:center;gap:4px}
+.chart-legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chart-legend .tri{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid;display:inline-block}
+
+.metrics-row{display:flex;gap:8px;flex-wrap:wrap}
+.metric-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;flex:1;min-width:120px;text-align:center}
+.metric-item .label{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+.metric-item .label .en{font-size:10px;opacity:.6}
+.metric-item .value{font-size:16px;font-weight:600;font-family:'SF Mono','Consolas',monospace}
+
+.side-col{width:300px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.side-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.side-card h3{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--accent-cyan)}
+.side-card .card-desc{font-size:11px;color:var(--text-muted);margin-bottom:12px}
+.side-card h4{font-size:12px;color:var(--text-secondary);margin-bottom:8px;margin-top:12px;display:flex;align-items:center;gap:6px}
+.side-card h4:first-of-type{margin-top:0}
+.side-card h4 .badge{font-size:10px;padding:1px 6px;border-radius:3px;font-weight:400}
+.side-card h4 .badge.in{background:rgba(82,196,26,.15);color:var(--status-ok)}
+.side-card h4 .badge.out{background:rgba(250,173,20,.15);color:var(--status-warn)}
+.param-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.param-row .pname{font-size:13px;color:var(--text-secondary)}
+.param-row .pdesc{font-size:10px;color:var(--text-muted);display:block}
+.param-row input{width:110px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:4px;padding:4px 8px;color:var(--text-primary);font-size:13px;text-align:right;font-family:'SF Mono','Consolas',monospace}
+.param-row input:focus{outline:none;border-color:var(--accent-cyan)}
+.param-row .punit{font-size:11px;color:var(--text-muted);margin-left:4px;min-width:28px}
+.sim-btn{width:100%;padding:10px;border:none;border-radius:var(--radius);background:var(--accent-blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px}
+.sim-btn:hover{background:#2a7ad4;transform:translateY(-1px)}
+.sim-btn:active{transform:translateY(0)}
+.sim-btn.loading{opacity:.6;pointer-events:none}
+
+.output-section{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.output-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.output-row .oname{font-size:13px;color:var(--text-secondary)}
+.output-row .odesc{font-size:10px;color:var(--text-muted)}
+.output-row .oval{font-size:15px;font-weight:600;font-family:'SF Mono','Consolas',monospace}
+.output-row .oval.physics{color:var(--text-secondary)}
+.output-row .oval.residual{color:var(--accent-orange)}
+.output-row .oval.final{color:var(--status-ok)}
+.output-row .oval.warn{color:var(--status-warn)}
+
+/* === Loading / Empty === */
+.loading-mask{display:flex;align-items:center;justify-content:center;min-height:300px;color:var(--text-secondary);font-size:14px}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-secondary)}
+
+/* === Responsive === */
+@media(max-width:900px){
+  .detail-body{flex-direction:column}
+  .side-col{width:100%}
+  .top-nav{padding:0 12px}
+  .main{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <div class="logo">移</div>
+    <span class="title">中国移动大白楼节能优化控制系统</span>
+    <span class="clock" id="clock"></span>
+  </div>
+  <div class="nav-tabs">
+    <a class="tab">监控</a>
+    <a class="tab">报警</a>
+    <a class="tab">能耗</a>
+    <a class="tab">运维</a>
+    <a class="tab">报表</a>
+    <a class="tab active">模型</a>
+  </div>
+</nav>
+
+<div class="main">
+  <!-- ===== Overview Page ===== -->
+  <div id="overviewPage" class="page active">
+    <div class="page-header">
+      <div>
+        <h2>模型总览</h2>
+        <span class="sub">灰箱建模：机理基线 + 数据驱动残差修正</span>
+      </div>
+      <div class="page-actions">
+        <button class="ghost-btn" onclick="navigate('device-list')">单设备分析</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px">序号</th>
+            <th>模型名称</th>
+            <th>数据量</th>
+            <th>特征参数量</th>
+            <th>决定系数 R2</th>
+            <th>均方误差 MSE</th>
+            <th>平均绝对误差 MAE</th>
+            <th>平均绝对百分比<br>MAPE(%)</th>
+            <th>均方根误差 RMSE</th>
+            <th>相对均方根<br>RRMSE(%)</th>
+            <th>设备运行状态</th>
+            <th style="width:80px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="overviewTbody">
+          <tr><td colspan="12"><div class="loading-mask">加载中...</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== Single Device List Page ===== -->
+  <div id="deviceListPage" class="page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="navigate('overview')">&larr; 返回总览</button>
+      <div>
+        <h2>单设备增量分析</h2>
+        <div class="detail-subtitle">8 台实际设备，每 5 分钟自动增量分析</div>
+      </div>
+    </div>
+    <div class="device-grid" id="deviceGrid">
+      <div class="loading-mask">加载中...</div>
+    </div>
+  </div>
+
+  <!-- ===== Detail Page ===== -->
+  <div id="detailPage" class="page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="navigate('overview')">&larr; 返回总览</button>
+      <div>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-subtitle" id="detailSubtitle"></div>
+      </div>
+      <div class="feature-tabs" id="featureTabs"></div>
+    </div>
+    <div class="detail-body">
+      <div class="chart-col">
+        <div class="chart-legend">
+          <span class="leg-item"><span class="dot" style="background:#00d4ff"></span> 实际值 (采集数据)</span>
+          <span class="leg-item"><span class="tri" style="border-bottom-color:#ffa500"></span> 预测值 (灰箱模型)</span>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <div class="metrics-row" id="metricsRow"></div>
+      </div>
+      <div class="side-col" id="sideCol">
+        <div class="side-card">
+          <h3>模拟预测</h3>
+          <div class="card-desc">调整输入参数，计算灰箱模型预测值</div>
+          <h4>输入参数 <span class="badge in">可调</span></h4>
+          <div id="inputParams"></div>
+          <button class="sim-btn" id="simBtn" onclick="runSimulation()">开始计算</button>
+          <div class="output-section">
+            <h4>输出结果 <span class="badge out">只读</span></h4>
+            <div id="outputParams">
+              <div style="color:var(--text-muted);font-size:13px">点击"开始计算"查看预测结果</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Single Device Detail Page ===== -->
+  <div id="deviceDetailPage" class="page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="navigate('device-list')">&larr; 返回单设备列表</button>
+      <div>
+        <h2 id="deviceDetailTitle"></h2>
+        <div class="detail-subtitle" id="deviceDetailSubtitle"></div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="chart-col">
+        <div class="chart-legend">
+          <span class="leg-item"><span class="dot" style="background:#00d4ff"></span> 实际值</span>
+          <span class="leg-item"><span class="tri" style="border-bottom-color:#ffa500"></span> 预测值</span>
+          <span class="leg-item"><span class="dot" style="background:#7cffb2"></span> 实时值</span>
+        </div>
+        <div class="chart-box" id="deviceChartBox"></div>
+        <div class="metrics-row" id="deviceMetricsRow"></div>
+      </div>
+      <div class="side-col">
+        <div class="side-card">
+          <h3>实时分析</h3>
+          <div class="card-desc">展示最近一个 5 分钟分析点的真实值、预测值与偏差</div>
+          <div id="deviceRealtimePanel">
+            <div style="color:var(--text-muted);font-size:13px">加载中...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = window.location.origin;
+let chart = null;
+let deviceChart = null;
+let currentView = { page:'overview', device:null, target:null, xFeature:null, deviceCode:null };
+let modelListCache = null;
+let defaultValuesCache = {};
+
+const DEVICE_LABELS = {
+  chp:{name:'冷冻泵类模型',detail:'冷冻泵',tag:'pump',subtitle:'灰箱模型：泵相似定律基线 + LightGBM残差修正',targets:[{key:'power',label:'冷冻泵总功率模型'}]},
+  cwp:{name:'冷却泵类模型',detail:'冷却泵',tag:'pump',subtitle:'灰箱模型：泵相似定律基线 + LightGBM残差修正',targets:[{key:'power',label:'冷却泵总功率模型'}]},
+  ct:{name:'冷却塔类模型',detail:'冷却塔',tag:'tower',subtitle:'灰箱模型：热质传递基线 + LightGBM残差修正',targets:[{key:'power',label:'冷却塔总功率模型'}]},
+  chiller:{name:'冷机类模型',detail:'冷机',tag:'chiller',subtitle:'灰箱模型：热力学基线 + LightGBM残差修正',targets:[{key:'power',label:'冷机总功率模型'},{key:'cop',label:'冷机能效比(COP)模型'}]},
+};
+
+const FEATURE_LABELS = {
+  freq_chp1:'冷冻泵频率',freq_chp2:'冷冻泵频率',freq_cwp1:'冷却泵频率',freq_cwp2:'冷却泵频率',
+  freq_ct1:'冷却塔频率',freq_ct2:'冷却塔频率',plr_proxy:'部分负荷率'
+};
+
+function tickClock(){
+  const d=new Date();
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('clock').textContent=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+setInterval(tickClock,1000);tickClock();
+
+function setActivePage(pageId){
+  ['overviewPage','deviceListPage','detailPage','deviceDetailPage'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.classList.toggle('active',id===pageId);
+  });
+}
+
+function navigate(page, device, target){
+  if(page==='overview'){
+    currentView={page:'overview',device:null,target:null,xFeature:null,deviceCode:null};
+    setActivePage('overviewPage');
+    loadOverview();
+    return;
+  }
+  if(page==='device-list'){
+    currentView={page:'device-list',device:null,target:null,xFeature:null,deviceCode:null};
+    setActivePage('deviceListPage');
+    loadDeviceList();
+    return;
+  }
+  if(page==='device-detail'){
+    currentView={page:'device-detail',deviceCode:device,device:null,target:null,xFeature:null};
+    setActivePage('deviceDetailPage');
+    loadSingleDeviceDetail();
+    return;
+  }
+  currentView={page:'detail',device,target:target||'power',xFeature:null,deviceCode:null};
+  setActivePage('detailPage');
+  loadDetail();
+}
+
+async function api(path){
+  const r=await fetch(API+path);
+  if(!r.ok) throw new Error(`API ${r.status}: ${r.statusText}`);
+  return r.json();
+}
+
+async function loadOverview(){
+  try{
+    const data=await api('/api/models');
+    modelListCache=data.models;
+    renderOverviewTable(data.models);
+  }catch(e){
+    document.getElementById('overviewTbody').innerHTML=`<tr><td colspan="12"><div class="empty-state">加载失败: ${e.message}</div></td></tr>`;
+  }
+}
+
+function renderOverviewTable(models){
+  const tbody=document.getElementById('overviewTbody');
+  const rows=[];
+  models.forEach(m=>{
+    const tag=DEVICE_LABELS[m.device_type]?.tag||'';
+    if(m.device_type==='chiller'){
+      rows.push({...m,_label:'冷机总功率模型',_target:'power',_tag:tag});
+      rows.push({...m,_label:'冷机能效比(COP)模型',_target:'cop',_tag:tag});
+    }else{
+      rows.push({...m,_label:m.model_name,_target:'power',_tag:tag});
+    }
+  });
+  rows.forEach((r,i)=>r._idx=i+1);
+  const tagNames={pump:'泵类',tower:'塔类',chiller:'冷机'};
+  tbody.innerHTML=rows.map(r=>{
+    const r2=r.r2,status=r2>=0.95?'ok':r2>=0.85?'warn':'err';
+    const statusText=r2>=0.95?'正常运行':r2>=0.85?'精度良好':'需要优化';
+    const fmt=(v,d=4)=>v!=null?Number(v).toFixed(d):'--';
+    return `<tr>
+      <td class="num">${r._idx}</td>
+      <td>${r._label}<span class="model-tag ${r._tag}">${tagNames[r._tag]||''}</span></td>
+      <td class="num">${r.sample_count?r.sample_count.toLocaleString():'--'}</td>
+      <td class="num">${r.feature_count||'--'}</td>
+      <td class="num">${fmt(r.r2)}</td>
+      <td class="num">${fmt(r.mse)}</td>
+      <td class="num">${fmt(r.mae)}</td>
+      <td class="num">${fmt(r.mape,3)}</td>
+      <td class="num">${fmt(r.rmse)}</td>
+      <td class="num">${fmt(r.rrmse,3)}</td>
+      <td><span class="status-badge ${status}">${statusText}</span></td>
+      <td><button class="action-btn" onclick="navigate('detail','${r.device_type}','${r._target}')">查看详情</button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function loadDeviceList(){
+  const grid=document.getElementById('deviceGrid');
+  grid.innerHTML='<div class="loading-mask">加载中...</div>';
+  try{
+    const data=await api('/api/devices');
+    const devices=data.devices||[];
+    grid.innerHTML=devices.map(d=>{
+      const actual=d.y_actual!=null?Number(d.y_actual).toFixed(2):'--';
+      const predict=d.y_predict!=null?Number(d.y_predict).toFixed(2):'--';
+      const err=d.rel_error!=null?`${(Number(d.rel_error)*100).toFixed(2)}%`:'--';
+      const time=d.time_point||'暂无';
+      return `<div class="device-card">
+        <div class="name">${d.device_name||d.device_code}</div>
+        <div class="meta">${d.device_code} · ${d.device_type?.toUpperCase()||''} · 最近分析 ${time}</div>
+        <div class="vals">
+          <div class="kv"><div class="k">真实值</div><div class="v">${actual}</div></div>
+          <div class="kv"><div class="k">预测值</div><div class="v">${predict}</div></div>
+          <div class="kv"><div class="k">偏差率</div><div class="v">${err}</div></div>
+          <div class="kv"><div class="k">训练域</div><div class="v">${d.in_domain===true?'域内':d.in_domain===false?'域外':'--'}</div></div>
+        </div>
+        <div class="ops"><button class="action-btn" onclick="navigate('device-detail','${d.device_code}')">查看详情</button></div>
+      </div>`;
+    }).join('') || '<div class="empty-state">暂无单设备分析结果</div>';
+  }catch(e){
+    grid.innerHTML=`<div class="empty-state">加载失败: ${e.message}</div>`;
+  }
+}
+
+async function loadDetail(){
+  const{device,target}=currentView;
+  const label=DEVICE_LABELS[device];
+  if(!label)return;
+  const t=label.targets.find(item=>item.key===target);
+  document.getElementById('detailTitle').textContent=t?t.label:label.detail;
+  document.getElementById('detailSubtitle').textContent=label.subtitle;
+  document.getElementById('featureTabs').innerHTML='';
+  document.getElementById('inputParams').innerHTML='';
+  document.getElementById('outputParams').innerHTML='<div style="color:var(--text-muted);font-size:13px">点击"开始计算"查看预测结果</div>';
+  document.getElementById('chartBox').innerHTML='<div class="loading-mask">正在加载散点数据...</div>';
+  document.getElementById('metricsRow').innerHTML='';
+  try{
+    const[detail,scatterData]=await Promise.all([api(`/api/models/${device}`),loadScatterData(device,target)]);
+    renderFeatureTabs(scatterData.available_x_features||[]);
+    renderScatterChart(scatterData);
+    renderMetrics(detail.metrics);
+    loadDefaults(device);
+  }catch(e){
+    document.getElementById('chartBox').innerHTML=`<div class="empty-state">加载失败: ${e.message}</div>`;
+  }
+}
+
+async function loadScatterData(device,target){
+  const xFeat=currentView.xFeature||'';
+  let url=`/api/scatter/${device}?n=600&target=${target||'power'}`;
+  if(xFeat)url+=`&x_feature=${xFeat}`;
+  return api(url);
+}
+
+function renderFeatureTabs(features){
+  const tabs=document.getElementById('featureTabs');
+  tabs.innerHTML='<span class="tabs-label">X轴特征：</span>'+features.map((f,i)=>{
+    const en=f.label_en?` (${f.label_en})`:'';
+    return `<button class="ftab ${i===0?'active':'default'}" data-key="${f.key}" onclick="switchXFeature(this,'${f.key}')" title="切换横轴变量为: ${f.label}${en}">${f.label}</button>`;
+  }).join('');
+}
+
+async function switchXFeature(btn,key){
+  document.querySelectorAll('.feature-tabs .ftab').forEach(b=>{
+    b.classList.remove('active');
+    if(!b.dataset.key||b.dataset.key!==key)b.classList.add('default');
+  });
+  btn.classList.add('active');
+  btn.classList.remove('default');
+  currentView.xFeature=key;
+  try{
+    const scatterData=await loadScatterData(currentView.device,currentView.target);
+    renderScatterChart(scatterData);
+  }catch(e){console.error(e);}
+}
+
+function renderScatterChart(data){
+  if(!data||!data.scatter_data||data.scatter_data.length===0){
+    document.getElementById('chartBox').innerHTML='<div class="empty-state">暂无数据</div>';
+    return;
+  }
+  const actual=[],predicted=[];
+  data.scatter_data.forEach(d=>{
+    if(d.y_actual!=null)actual.push([d.x,d.y_actual]);
+    if(d.y_predict!=null)predicted.push([d.x,d.y_predict]);
+  });
+  const dom=document.getElementById('chartBox');
+  dom.innerHTML='';
+  if(chart){chart.dispose();chart=null;}
+  chart=echarts.init(dom,null,{renderer:'canvas'});
+  chart.setOption(buildScatterOption({
+    title:data.chart_title||'参数关联散点分析',
+    xLabel:data.x_label,
+    yLabel:data.y_label,
+    xCode:data.x_feature||'',
+    yCode:data.y_feature||'',
+    actual,
+    predicted,
+    realtime:null
+  }));
+}
+
+function renderMetrics(metricsData){
+  if(!metricsData)return;
+  const test=metricsData.test||{};
+  const rmse=test.rmse||0;
+  const mae=test.mae||0;
+  const mape=test.mape||0;
+  const rrmse=mae>0?rmse*mape/mae:0;
+  renderMetricRow('metricsRow',[
+    {label:'决定系数',en:'R2',value:test.r2,fixed:4,color:test.r2>=0.95?'var(--status-ok)':test.r2>=0.85?'var(--status-warn)':'var(--status-err)'},
+    {label:'平均绝对误差',en:'MAE',value:test.mae,fixed:3},
+    {label:'均方误差',en:'MSE',value:rmse**2,fixed:3},
+    {label:'平均绝对百分比',en:'MAPE(%)',value:test.mape,fixed:3},
+    {label:'均方根误差',en:'RMSE',value:rmse,fixed:3},
+    {label:'相对均方根',en:'RRMSE(%)',value:rrmse,fixed:3},
+  ]);
+}
+
+function renderMetricRow(targetId,items){
+  document.getElementById(targetId).innerHTML=items.map(m=>`<div class="metric-item"><div class="label">${m.label} <span class="en">${m.en}</span></div><div class="value" style="color:${m.color||'var(--text-primary)'}">${m.value!=null?Number(m.value).toFixed(m.fixed):'--'}</div></div>`).join('');
+}
+
+async function loadDefaults(device){
+  try{
+    const data=await api(`/api/defaults/${device}`);
+    defaultValuesCache=data.defaults||{};
+    renderSimInputs(data.sim_inputs||[]);
+  }catch(e){
+    console.error('加载默认参数失败',e);
+  }
+}
+
+function renderSimInputs(inputs){
+  const container=document.getElementById('inputParams');
+  container.innerHTML=inputs.map(inp=>{
+    const val=defaultValuesCache[inp.key]||'';
+    const desc=inp.desc?`<span class="pdesc">${inp.desc}</span>`:'';
+    return `<div class="param-row"><div><span class="pname">${inp.label}</span>${desc}</div><div style="display:flex;align-items:center"><input type="number" step="any" id="sim_${inp.key}" value="${val}" placeholder="--"><span class="punit">${inp.unit||''}</span></div></div>`;
+  }).join('');
+}
+
+async function runSimulation(){
+  const{device,target}=currentView;
+  const btn=document.getElementById('simBtn');
+  btn.classList.add('loading');btn.textContent='计算中...';
+  try{
+    const features={...defaultValuesCache};
+    document.querySelectorAll('#inputParams input').forEach(inp=>{
+      const key=inp.id.replace('sim_','');
+      if(inp.value!=='')features[key]=parseFloat(inp.value);
+    });
+    const result=await fetch(`${API}/api/predict`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({device_type:device,features})
+    }).then(r=>r.json());
+    const isCOP=target==='cop';
+    const outName=isCOP?'预测能效比COP':'预测总功率';
+    const outUnit=isCOP?'':'kW';
+    let outputHtml=`<div class="output-row"><div><span class="oname">机理基线</span><br><span class="odesc">基于物理定律的理论值</span></div><span class="oval physics">${result.y_physics?.toFixed(2)||'--'}</span></div>
+      <div class="output-row"><div><span class="oname">数据驱动残差</span><br><span class="odesc">LightGBM修正量</span></div><span class="oval residual">${result.y_residual?.toFixed(2)||'--'}</span></div>
+      <div class="output-row" style="padding:6px 0;border-top:1px solid var(--border)"><div><span class="oname" style="font-weight:600;color:var(--text-primary)">${outName}</span><br><span class="odesc">= 机理基线 + 残差修正 ${outUnit?'('+outUnit+')':''}</span></div><span class="oval final">${result.y_predict?.toFixed(2)||'--'}</span></div>`;
+    if(result.in_domain!==undefined){
+      const ok=result.in_domain;
+      outputHtml+=`<div class="output-row"><div><span class="oname">预测可信度</span><br><span class="odesc">输入是否在训练数据范围内</span></div><span class="oval ${ok?'final':'warn'}">${ok?'高（训练域内）':'低（超出训练域，已降级为纯机理基线）'}</span></div>`;
+    }
+    document.getElementById('outputParams').innerHTML=outputHtml;
+  }catch(e){
+    document.getElementById('outputParams').innerHTML=`<div style="color:var(--status-err);font-size:13px">计算失败: ${e.message}</div>`;
+  }finally{
+    btn.classList.remove('loading');btn.textContent='开始计算';
+  }
+}
+
+function buildScatterOption({title,xLabel,yLabel,xCode,yCode,actual,predicted,realtime}){
+  const series=[
+    {name:'实际值',type:'scatter',data:actual,symbolSize:7,symbol:'circle',itemStyle:{color:'#00d4ff',opacity:.68}},
+    {name:'预测值',type:'scatter',data:predicted,symbolSize:8,symbol:'triangle',itemStyle:{color:'#ffa500',opacity:.78}},
+  ];
+  if(realtime&&realtime.length){
+    series.push({name:'实时值',type:'scatter',data:realtime,symbolSize:12,symbol:'circle',itemStyle:{color:'#7cffb2',borderColor:'#fff',borderWidth:1.5}});
+  }
+  return {
+    backgroundColor:'transparent',
+    title:{text:title,left:'center',top:12,textStyle:{color:'#e8edf3',fontSize:15,fontWeight:600}},
+    grid:{left:88,right:28,top:76,bottom:78,containLabel:false},
+    tooltip:{trigger:'item',backgroundColor:'rgba(10,26,46,.95)',borderColor:'#15304d',textStyle:{color:'#e8edf3',fontSize:12}},
+    xAxis:{
+      name:`${xLabel} (${xCode})`,
+      nameLocation:'middle',
+      nameGap:42,
+      nameTextStyle:{color:'#7a8da0',fontSize:12,padding:[12,0,0,0]},
+      axisLine:{lineStyle:{color:'#1a3a5f'}},
+      axisTick:{lineStyle:{color:'#1a3a5f'}},
+      splitLine:{lineStyle:{color:'rgba(26,58,95,.4)'}},
+      axisLabel:{color:'#7a8da0',fontSize:11,margin:10}
+    },
+    yAxis:{
+      name:`${yLabel} (${yCode})`,
+      nameLocation:'end',
+      nameGap:26,
+      nameRotate:0,
+      nameTextStyle:{color:'#7a8da0',fontSize:12,align:'left',padding:[0,0,10,-18]},
+      axisLine:{lineStyle:{color:'#1a3a5f'}},
+      axisTick:{lineStyle:{color:'#1a3a5f'}},
+      splitLine:{lineStyle:{color:'rgba(26,58,95,.4)'}},
+      axisLabel:{color:'#7a8da0',fontSize:11,margin:8}
+    },
+    series,
+    animation:true,animationDuration:500,
+  };
+}
+
+function calculatePointMetrics(points){
+  if(!points||!points.length)return [];
+  const pairs=points.filter(p=>p.y_actual!=null&&p.y_predict!=null);
+  if(!pairs.length)return [];
+  const actual=pairs.map(p=>Number(p.y_actual));
+  const predicted=pairs.map(p=>Number(p.y_predict));
+  const n=pairs.length;
+  const mean=actual.reduce((a,b)=>a+b,0)/n;
+  const ssTot=actual.reduce((sum,v)=>sum+Math.pow(v-mean,2),0);
+  const ssRes=actual.reduce((sum,v,i)=>sum+Math.pow(v-predicted[i],2),0);
+  const mae=actual.reduce((sum,v,i)=>sum+Math.abs(v-predicted[i]),0)/n;
+  const mse=ssRes/n;
+  const rmse=Math.sqrt(mse);
+  const mape=actual.reduce((sum,v,i)=>sum+Math.abs((v-predicted[i])/Math.max(Math.abs(v),1e-6)),0)/n*100;
+  const rrmse=mean!==0?rmse/Math.abs(mean)*100:0;
+  const r2=ssTot!==0?1-(ssRes/ssTot):1;
+  return [
+    {label:'决定系数',en:'R2',value:r2,fixed:4,color:r2>=0.95?'var(--status-ok)':r2>=0.85?'var(--status-warn)':'var(--status-err)'},
+    {label:'平均绝对误差',en:'MAE',value:mae,fixed:3},
+    {label:'均方误差',en:'MSE',value:mse,fixed:3},
+    {label:'平均绝对百分比',en:'MAPE(%)',value:mape,fixed:3},
+    {label:'均方根误差',en:'RMSE',value:rmse,fixed:3},
+    {label:'相对均方根',en:'RRMSE(%)',value:rrmse,fixed:3},
+  ];
+}
+
+async function loadSingleDeviceDetail(){
+  const code=currentView.deviceCode;
+  document.getElementById('deviceDetailTitle').textContent=code;
+  document.getElementById('deviceDetailSubtitle').textContent='单设备 5 分钟增量分析';
+  document.getElementById('deviceChartBox').innerHTML='<div class="loading-mask">正在加载单设备分析...</div>';
+  document.getElementById('deviceMetricsRow').innerHTML='';
+  document.getElementById('deviceRealtimePanel').innerHTML='<div style="color:var(--text-muted);font-size:13px">加载中...</div>';
+  try{
+    const [detail,realtime]=await Promise.all([api(`/api/device-analysis/${code}`),api(`/api/device-realtime/${code}`)]);
+    document.getElementById('deviceDetailTitle').textContent=detail.device_name||code;
+    document.getElementById('deviceDetailSubtitle').textContent=`${detail.device_type?.toUpperCase()||''} · ${detail.metric_type||''} · 每 5 分钟自动增量分析`;
+    renderSingleDeviceChart(detail);
+    renderMetricRow('deviceMetricsRow',calculatePointMetrics(detail.points||[]));
+    renderRealtimePanel(realtime.record||null,detail);
+  }catch(e){
+    document.getElementById('deviceChartBox').innerHTML=`<div class="empty-state">加载失败: ${e.message}</div>`;
+  }
+}
+
+function renderSingleDeviceChart(detail){
+  const points=detail.points||[];
+  if(!points.length){
+    document.getElementById('deviceChartBox').innerHTML='<div class="empty-state">暂无单设备分析结果，请先运行增量分析脚本</div>';
+    return;
+  }
+  const actual=points.filter(p=>p.x_value!=null&&p.y_actual!=null).map(p=>[p.x_value,p.y_actual]);
+  const predicted=points.filter(p=>p.x_value!=null&&p.y_predict!=null).map(p=>[p.x_value,p.y_predict]);
+  const realtimePoint=detail.realtime_point&&detail.realtime_point.x_value!=null&&detail.realtime_point.y_realtime!=null
+    ? [[detail.realtime_point.x_value,detail.realtime_point.y_realtime]] : [];
+  const dom=document.getElementById('deviceChartBox');
+  dom.innerHTML='';
+  if(deviceChart){deviceChart.dispose();deviceChart=null;}
+  deviceChart=echarts.init(dom,null,{renderer:'canvas'});
+  deviceChart.setOption(buildScatterOption({
+    title:`${detail.device_name} 参数关联分析`,
+    xLabel:FEATURE_LABELS[detail.x_feature]||detail.x_feature,
+    yLabel:'功率',
+    xCode:detail.x_feature||'',
+    yCode:detail.metric_type||'',
+    actual,predicted,realtime:realtimePoint
+  }));
+}
+
+function renderRealtimePanel(record,detail){
+  const panel=document.getElementById('deviceRealtimePanel');
+  if(!record){
+    panel.innerHTML='<div style="color:var(--text-muted);font-size:13px">暂无实时分析数据</div>';
+    return;
+  }
+  const rows=[
+    ['最近时间',record.time_point||'--'],
+    ['真实值',record.y_actual!=null?Number(record.y_actual).toFixed(2):'--'],
+    ['预测值',record.y_predict!=null?Number(record.y_predict).toFixed(2):'--'],
+    ['机理基线',record.y_physics!=null?Number(record.y_physics).toFixed(2):'--'],
+    ['残差修正',record.y_residual!=null?Number(record.y_residual).toFixed(2):'--'],
+    ['偏差率',record.rel_error!=null?`${(Number(record.rel_error)*100).toFixed(2)}%`:'--'],
+    ['置信度',record.in_domain===true?'高（训练域内）':record.in_domain===false?'低（域外）':'--'],
+  ];
+  const featureEntries=Object.entries(record.feature_json||{}).slice(0,8);
+  panel.innerHTML=`<div class="realtime-time">${detail.device_name}</div>
+    <div class="realtime-list">
+      ${rows.map(([k,v])=>`<div class="realtime-kv"><span class="k">${k}</span><span class="v ${k==='置信度'&&String(v).includes('高')?'device-highlight':''}">${v}</span></div>`).join('')}
+    </div>
+    <div class="realtime-params">
+      <h4>输入参数 <span class="badge in">实时</span></h4>
+      ${featureEntries.map(([k,v])=>`<div class="realtime-kv"><span class="k">${FEATURE_LABELS[k]||k}</span><span class="v">${typeof v==='number'?Number(v).toFixed(2):v}</span></div>`).join('')||'<div style="color:var(--text-muted);font-size:12px">暂无参数快照</div>'}
+    </div>`;
+}
+
+window.addEventListener('resize',()=>{if(chart)chart.resize();if(deviceChart)deviceChart.resize();});
+window.addEventListener('load',()=>{loadOverview();});
+</script>
+</body>
+</html>

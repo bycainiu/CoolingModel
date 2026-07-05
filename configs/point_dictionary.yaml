@@ -1,0 +1,927 @@
+# ============================================
+# 点位语义字典 - 四类设备点位归属与角色定义
+# ============================================
+#
+# 角色定义:
+#   input    - 模型输入特征
+#   label    - 模型预测标签（目标值）
+#   state    - 运行状态量
+#   qa       - 质量检查/对账用
+#   exclude  - 不进入主模型（防止泄漏）
+#   derived  - 派生计算字段
+#
+# 设备类别: chp(冷冻泵), cwp(冷却泵), ct(冷却塔), chiller(冷机), system(系统级)
+
+# ===== 冷冻泵 CHP =====
+chp:
+  slots:
+    - column: "CHP1_Com.电机频率"
+      alias: "freq_chp1"
+      role: "input"
+      unit: "Hz"
+      device: "CHP1"
+      range: [0, 60]
+
+    - column: "CHP2_Com.电机频率"
+      alias: "freq_chp2"
+      role: "input"
+      unit: "Hz"
+      device: "CHP2"
+      range: [0, 60]
+
+    - column: "CHP1_Com.电机功率"
+      alias: "power_chp1"
+      role: "label"
+      unit: "W"
+      device: "CHP1"
+      note: "标签来源，不作为模型输入"
+
+    - column: "CHP2_Com.电机功率"
+      alias: "power_chp2"
+      role: "label"
+      unit: "W"
+      device: "CHP2"
+      note: "标签来源，不作为模型输入"
+
+    - column: "CHP1_Com.电机电流"
+      alias: "current_chp1"
+      role: "exclude"
+      unit: "A"
+      device: "CHP1"
+      note: "与功率过近，防止泄漏"
+
+    - column: "CHP2_Com.电机电流"
+      alias: "current_chp2"
+      role: "exclude"
+      unit: "A"
+      device: "CHP2"
+      note: "与功率过近，防止泄漏"
+
+  pressure_points:
+    - column: "db_sensors_PT_CHP1_1.PV"
+      alias: "pt_chp1_1"
+      role: "input"
+      device: "CHP1"
+
+    - column: "db_sensors_PT_CHP1_2.PV"
+      alias: "pt_chp1_2"
+      role: "input"
+      device: "CHP1"
+
+    - column: "db_sensors_PT_CHP1_3.PV"
+      alias: "pt_chp1_3"
+      role: "input"
+      device: "CHP1"
+
+    - column: "db_sensors_PT_CHP2_1.PV"
+      alias: "pt_chp2_1"
+      role: "input"
+      device: "CHP2"
+
+    - column: "db_sensors_PT_CHP2_2.PV"
+      alias: "pt_chp2_2"
+      role: "input"
+      device: "CHP2"
+
+    - column: "db_sensors_PT_CHP2_3.PV"
+      alias: "pt_chp2_3"
+      role: "input"
+      device: "CHP2"
+
+# ===== 冷却泵 CWP =====
+cwp:
+  slots:
+    - column: "CWP1_Com.电机频率"
+      alias: "freq_cwp1"
+      role: "input"
+      unit: "Hz"
+      device: "CWP1"
+      range: [0, 60]
+
+    - column: "CWP2_Com.电机频率"
+      alias: "freq_cwp2"
+      role: "input"
+      unit: "Hz"
+      device: "CWP2"
+      range: [0, 60]
+
+    - column: "CWP1_Com.电机功率"
+      alias: "power_cwp1"
+      role: "label"
+      unit: "W"
+      device: "CWP1"
+
+    - column: "CWP2_Com.电机功率"
+      alias: "power_cwp2"
+      role: "label"
+      unit: "W"
+      device: "CWP2"
+
+    - column: "CWP1_Com.电机电流"
+      alias: "current_cwp1"
+      role: "exclude"
+      device: "CWP1"
+
+    - column: "CWP2_Com.电机电流"
+      alias: "current_cwp2"
+      role: "exclude"
+      device: "CWP2"
+
+  pressure_points:
+    - column: "db_sensors_PT_CWP1_1.PV"
+      alias: "pt_cwp1_1"
+      role: "input"
+      device: "CWP1"
+
+    - column: "db_sensors_PT_CWP1_2.PV"
+      alias: "pt_cwp1_2"
+      role: "input"
+      device: "CWP1"
+
+    - column: "db_sensors_PT_CWP1_3.PV"
+      alias: "pt_cwp1_3"
+      role: "input"
+      device: "CWP1"
+
+    - column: "db_sensors_PT_CWP2_1.PV"
+      alias: "pt_cwp2_1"
+      role: "input"
+      device: "CWP2"
+
+    - column: "db_sensors_PT_CWP2_2.PV"
+      alias: "pt_cwp2_2"
+      role: "input"
+      device: "CWP2"
+
+    - column: "db_sensors_PT_CWP2_3.PV"
+      alias: "pt_cwp2_3"
+      role: "input"
+      device: "CWP2"
+
+# ===== 冷却塔 CT =====
+ct:
+  slots:
+    - column: "CT1_Com.电机频率"
+      alias: "freq_ct1"
+      role: "input"
+      unit: "Hz"
+      device: "CT1"
+      range: [0, 60]
+
+    - column: "CT2_Com.电机频率"
+      alias: "freq_ct2"
+      role: "input"
+      unit: "Hz"
+      device: "CT2"
+      range: [0, 60]
+
+    - column: "CT1_Com.电机功率"
+      alias: "power_ct1"
+      role: "label"
+      unit: "W"
+      device: "CT1"
+
+    - column: "CT2_Com.电机功率"
+      alias: "power_ct2"
+      role: "label"
+      unit: "W"
+      device: "CT2"
+
+    - column: "CT1_Com.电机电流"
+      alias: "current_ct1"
+      role: "exclude"
+      device: "CT1"
+
+    - column: "CT2_Com.电机电流"
+      alias: "current_ct2"
+      role: "exclude"
+      device: "CT2"
+
+  level_temp:
+    - column: "db_sensors_LT_CT01_1.PV"
+      alias: "level_ct1"
+      role: "input"
+      unit: "m"
+      device: "CT1"
+      note: "塔池液位"
+
+    - column: "db_sensors_LT_CT02_1.PV"
+      alias: "level_ct2"
+      role: "input"
+      unit: "m"
+      device: "CT2"
+      note: "塔池液位"
+
+    - column: "db_sensors_TE_CT01_1.PV"
+      alias: "temp_ct1"
+      role: "input"
+      unit: "°C"
+      device: "CT1"
+      note: "塔体温度"
+
+    - column: "db_sensors_TE_CT02_1.PV"
+      alias: "temp_ct2"
+      role: "input"
+      unit: "°C"
+      device: "CT2"
+      note: "塔体温度"
+
+  valves:
+    - column: "db_valves_MBV_CT01_AC_1.STA_CODE"
+      alias: "valve_ct1_ac1"
+      role: "state"
+      device: "CT1"
+
+    - column: "db_valves_MBV_CT01_AC_2.STA_CODE"
+      alias: "valve_ct1_ac2"
+      role: "state"
+      device: "CT1"
+
+    - column: "db_valves_MBV_CT02_AC_1.STA_CODE"
+      alias: "valve_ct2_ac1"
+      role: "state"
+      device: "CT2"
+
+    - column: "db_valves_MBV_CT02_AC_2.STA_CODE"
+      alias: "valve_ct2_ac2"
+      role: "state"
+      device: "CT2"
+
+# ===== 冷机 Chiller =====
+chiller:
+  # 冷机1号 - MediaCom1
+  mc1:
+    - column: "db_CLR_io_MediaCom1.机组当前运行状态"
+      alias: "run_status_mc1"
+      role: "state"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.频率反馈"
+      alias: "freq_mc1"
+      role: "input"
+      unit: "Hz"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.导叶开度反馈"
+      alias: "guide_vane_mc1"
+      role: "input"
+      unit: "%"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.控制温度"
+      alias: "ctrl_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.目标温度"
+      alias: "target_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.设定温度"
+      alias: "set_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.用户负荷限制值"
+      alias: "load_limit_mc1"
+      role: "input"
+      unit: "%"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.冷凝器出水温度"
+      alias: "cond_out_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.冷凝器进水温度"
+      alias: "cond_in_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.冷凝器端温差"
+      alias: "cond_td_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.冷凝器饱和温度"
+      alias: "cond_sat_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.冷凝压力"
+      alias: "cond_press_mc1"
+      role: "input"
+      unit: "kPa"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.蒸发器出水温度"
+      alias: "evap_out_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.蒸发器进水温度"
+      alias: "evap_in_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.蒸发器端温差"
+      alias: "evap_td_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.蒸发器饱和温度"
+      alias: "evap_sat_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.蒸发压力"
+      alias: "evap_press_mc1"
+      role: "input"
+      unit: "kPa"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.排气温度"
+      alias: "discharge_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.吸气温度"
+      alias: "suction_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.排气过热度"
+      alias: "discharge_sh_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.吸气过热度"
+      alias: "suction_sh_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.热气旁通阀开度"
+      alias: "hot_gas_valve_mc1"
+      role: "input"
+      unit: "%"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.液位阀开度"
+      alias: "level_valve_mc1"
+      role: "input"
+      unit: "%"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.液位反馈"
+      alias: "level_feedback_mc1"
+      role: "input"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.供油温度"
+      alias: "oil_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.供油压力"
+      alias: "oil_press_mc1"
+      role: "input"
+      unit: "kPa"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.压缩机绕组温度"
+      alias: "winding_temp_mc1"
+      role: "input"
+      unit: "°C"
+      device: "MC1"
+
+    - column: "db_CLR_io_MediaCom1.再启动需等待"
+      alias: "restart_wait_mc1"
+      role: "input"
+      unit: "s"
+      device: "MC1"
+
+    # 排除字段
+    - column: "db_CLR_io_MediaCom1.变频器输出功率"
+      alias: "vfd_power_mc1"
+      role: "exclude"
+      device: "MC1"
+      note: "标签来源/防泄漏"
+
+    - column: "db_CLR_io_MediaCom1.功率百分比"
+      alias: "power_pct_mc1"
+      role: "exclude"
+      device: "MC1"
+      note: "标签来源/防泄漏"
+
+    - column: "db_CLR_io_MediaCom1.电流百分比"
+      alias: "current_pct_mc1"
+      role: "exclude"
+      device: "MC1"
+      note: "标签来源/防泄漏"
+
+  # 冷机2号 - MediaCom2 (结构同MC1)
+  mc2:
+    - column: "db_CLR_io_MediaCom2.机组当前运行状态"
+      alias: "run_status_mc2"
+      role: "state"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.频率反馈"
+      alias: "freq_mc2"
+      role: "input"
+      unit: "Hz"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.导叶开度反馈"
+      alias: "guide_vane_mc2"
+      role: "input"
+      unit: "%"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.控制温度"
+      alias: "ctrl_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.目标温度"
+      alias: "target_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.设定温度"
+      alias: "set_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.用户负荷限制值"
+      alias: "load_limit_mc2"
+      role: "input"
+      unit: "%"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.冷凝器出水温度"
+      alias: "cond_out_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.冷凝器进水温度"
+      alias: "cond_in_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.冷凝器端温差"
+      alias: "cond_td_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.冷凝器饱和温度"
+      alias: "cond_sat_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.冷凝压力"
+      alias: "cond_press_mc2"
+      role: "input"
+      unit: "kPa"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.蒸发器出水温度"
+      alias: "evap_out_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.蒸发器进水温度"
+      alias: "evap_in_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.蒸发器端温差"
+      alias: "evap_td_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.蒸发器饱和温度"
+      alias: "evap_sat_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.蒸发压力"
+      alias: "evap_press_mc2"
+      role: "input"
+      unit: "kPa"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.排气温度"
+      alias: "discharge_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.吸气温度"
+      alias: "suction_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.排气过热度"
+      alias: "discharge_sh_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.吸气过热度"
+      alias: "suction_sh_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.热气旁通阀开度"
+      alias: "hot_gas_valve_mc2"
+      role: "input"
+      unit: "%"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.液位阀开度"
+      alias: "level_valve_mc2"
+      role: "input"
+      unit: "%"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.液位反馈"
+      alias: "level_feedback_mc2"
+      role: "input"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.供油温度"
+      alias: "oil_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.供油压力"
+      alias: "oil_press_mc2"
+      role: "input"
+      unit: "kPa"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.压缩机绕组温度"
+      alias: "winding_temp_mc2"
+      role: "input"
+      unit: "°C"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.再启动需等待"
+      alias: "restart_wait_mc2"
+      role: "input"
+      unit: "s"
+      device: "MC2"
+
+    - column: "db_CLR_io_MediaCom2.变频器输出功率"
+      alias: "vfd_power_mc2"
+      role: "exclude"
+      device: "MC2"
+      note: "标签来源/防泄漏"
+
+    - column: "db_CLR_io_MediaCom2.功率百分比"
+      alias: "power_pct_mc2"
+      role: "exclude"
+      device: "MC2"
+      note: "标签来源/防泄漏"
+
+    - column: "db_CLR_io_MediaCom2.电流百分比"
+      alias: "current_pct_mc2"
+      role: "exclude"
+      device: "MC2"
+      note: "标签来源/防泄漏"
+
+# ===== 系统级共享点位 =====
+system:
+  flow:
+    - column: "db_sensors_FT_CH_1.PV"
+      alias: "ft_ch"
+      role: "input"
+      unit: "m³/h"
+      note: "冷冻水总流量"
+
+    - column: "db_sensors_FT_CW_1.PV"
+      alias: "ft_cw"
+      role: "input"
+      unit: "m³/h"
+      note: "冷却水总流量"
+
+  chilled_water_temp:
+    - column: "db_sensors_TE_CHS_1.PV"
+      alias: "te_chs"
+      role: "input"
+      unit: "°C"
+      note: "冷冻水供水温度"
+
+    - column: "db_sensors_TE_CHR_1.PV"
+      alias: "te_chr"
+      role: "input"
+      unit: "°C"
+      note: "冷冻水回水温度"
+
+  chilled_water_press:
+    - column: "db_sensors_PT_CHS_1.PV"
+      alias: "pt_chs"
+      role: "input"
+      unit: "kPa"
+      note: "冷冻水供水压力"
+
+    - column: "db_sensors_PT_CHR_1.PV"
+      alias: "pt_chr"
+      role: "input"
+      unit: "kPa"
+      note: "冷冻水回水压力"
+
+  cooling_water_temp:
+    - column: "db_sensors_TE_CWS_1.PV"
+      alias: "te_cws"
+      role: "input"
+      unit: "°C"
+      note: "冷却水供水温度"
+
+    - column: "db_sensors_TE_CWR_1.PV"
+      alias: "te_cwr"
+      role: "input"
+      unit: "°C"
+      note: "冷却水回水温度"
+
+  cooling_water_press:
+    - column: "db_sensors_PT_CWS_1.PV"
+      alias: "pt_cws"
+      role: "input"
+      unit: "kPa"
+      note: "冷却水供水压力"
+
+    - column: "db_sensors_PT_CWR_1.PV"
+      alias: "pt_cwr"
+      role: "input"
+      unit: "kPa"
+      note: "冷却水回水压力"
+
+  environment:
+    - column: "db_sensors_TE_OUT.PV"
+      alias: "te_out"
+      role: "input"
+      unit: "°C"
+      note: "室外温度"
+
+    - column: "db_sensors_HT_OUT.PV"
+      alias: "ht_out"
+      role: "input"
+      unit: "°C"
+      note: "室外湿度(?)或湿球温度(待确认)"
+
+    - column: "db_sensors_TS_OUT.PV"
+      alias: "ts_out"
+      role: "input"
+      note: "室外点位(语义待确认)"
+
+  valves:
+    - column: "db_valves_MAV_CH_BP.FBK"
+      alias: "valve_ch_bp"
+      role: "input"
+      unit: "%"
+      note: "冷冻水旁通阀开度"
+
+    - column: "db_valves_MAV_CW_BP.FBK"
+      alias: "valve_cw_bp"
+      role: "input"
+      unit: "%"
+      note: "冷却水旁通阀开度"
+
+  # 冷机侧温度/压力点（换热器侧）
+  chiller_side:
+    - column: "db_sensors_TE_CH1_CH_S.PV"
+      alias: "te_ch1_chs"
+      role: "input"
+      unit: "°C"
+      note: "冷机1冷冻侧供水温度"
+
+    - column: "db_sensors_TE_CH1_CH_R.PV"
+      alias: "te_ch1_chr"
+      role: "input"
+      unit: "°C"
+      note: "冷机1冷冻侧回水温度"
+
+    - column: "db_sensors_TE_CH1_CW_S.PV"
+      alias: "te_ch1_cws"
+      role: "input"
+      unit: "°C"
+      note: "冷机1冷却侧供水温度"
+
+    - column: "db_sensors_TE_CH1_CW_R.PV"
+      alias: "te_ch1_cwr"
+      role: "input"
+      unit: "°C"
+      note: "冷机1冷却侧回水温度"
+
+    - column: "db_sensors_TE_CH2_CH_S.PV"
+      alias: "te_ch2_chs"
+      role: "input"
+      unit: "°C"
+      note: "冷机2冷冻侧供水温度"
+
+    - column: "db_sensors_TE_CH2_CH_R.PV"
+      alias: "te_ch2_chr"
+      role: "input"
+      unit: "°C"
+      note: "冷机2冷冻侧回水温度"
+
+    - column: "db_sensors_TE_CH2_CW_S.PV"
+      alias: "te_ch2_cws"
+      role: "input"
+      unit: "°C"
+      note: "冷机2冷却侧供水温度"
+
+    - column: "db_sensors_TE_CH2_CW_R.PV"
+      alias: "te_ch2_cwr"
+      role: "input"
+      unit: "°C"
+      note: "冷机2冷却侧回水温度"
+
+    - column: "db_sensors_PT_CH1_CH_S.PV"
+      alias: "pt_ch1_chs"
+      role: "input"
+      unit: "kPa"
+      note: "冷机1冷冻侧供水压力"
+
+    - column: "db_sensors_PT_CH1_CH_R.PV"
+      alias: "pt_ch1_chr"
+      role: "input"
+      unit: "kPa"
+      note: "冷机1冷冻侧回水压力"
+
+    - column: "db_sensors_PT_CH1_CW_S.PV"
+      alias: "pt_ch1_cws"
+      role: "input"
+      unit: "kPa"
+      note: "冷机1冷却侧供水压力"
+
+    - column: "db_sensors_PT_CH1_CW_R.PV"
+      alias: "pt_ch1_cwr"
+      role: "input"
+      unit: "kPa"
+      note: "冷机1冷却侧回水压力"
+
+    - column: "db_sensors_PT_CH2_CH_S.PV"
+      alias: "pt_ch2_chs"
+      role: "input"
+      unit: "kPa"
+      note: "冷机2冷冻侧供水压力"
+
+    - column: "db_sensors_PT_CH2_CH_R.PV"
+      alias: "pt_ch2_chr"
+      role: "input"
+      unit: "kPa"
+      note: "冷机2冷冻侧回水压力"
+
+    - column: "db_sensors_PT_CH2_CW_S.PV"
+      alias: "pt_ch2_cws"
+      role: "input"
+      unit: "kPa"
+      note: "冷机2冷却侧供水压力"
+
+    - column: "db_sensors_PT_CH2_CW_R.PV"
+      alias: "pt_ch2_cwr"
+      role: "input"
+      unit: "kPa"
+      note: "冷机2冷却侧回水压力"
+
+  # 冷机冷却水阀
+  chiller_cw_valves:
+    - column: "db_valves_MAV_CLR1_CW_1.FBK"
+      alias: "valve_clr1_cw1"
+      role: "input"
+      unit: "%"
+      note: "冷机1冷却水阀1开度"
+
+    - column: "db_valves_MAV_CLR1_CW_2.FBK"
+      alias: "valve_clr1_cw2"
+      role: "input"
+      unit: "%"
+      note: "冷机1冷却水阀2开度"
+
+    - column: "db_valves_MAV_CLR2_CW_1.FBK"
+      alias: "valve_clr2_cw1"
+      role: "input"
+      unit: "%"
+      note: "冷机2冷却水阀1开度"
+
+    - column: "db_valves_MAV_CLR2_CW_2.FBK"
+      alias: "valve_clr2_cw2"
+      role: "input"
+      unit: "%"
+      note: "冷机2冷却水阀2开度"
+
+# ===== 电表映射（待现场确认） =====
+electricity:
+  note: "Elec1~Elec13 的设备归属映射需要现场确认，以下是初步假设"
+  mapping:
+    - meter: "Elec1"
+      alias: "elec1_power"
+      column: "Elec1.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec2"
+      alias: "elec2_power"
+      column: "Elec2.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec3"
+      alias: "elec3_power"
+      column: "Elec3.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec4"
+      alias: "elec4_power"
+      column: "Elec4.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec5"
+      alias: "elec5_power"
+      column: "Elec5.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec6"
+      alias: "elec6_power"
+      column: "Elec6.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec7"
+      alias: "elec7_power"
+      column: "Elec7.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec8"
+      alias: "elec8_power"
+      column: "Elec8.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec9"
+      alias: "elec9_power"
+      column: "Elec9.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec10"
+      alias: "elec10_power"
+      column: "Elec10.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec11"
+      alias: "elec11_power"
+      column: "Elec11.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec12"
+      alias: "elec12_power"
+      column: "Elec12.总有功功率"
+      device: "待确认"
+      role: "qa"
+
+    - meter: "Elec13"
+      alias: "elec13_power"
+      column: "Elec13.总有功功率"
+      device: "待确认"
+      role: "qa"

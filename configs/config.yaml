@@ -1,0 +1,78 @@
+﻿# ============================================
+# 鏈烘埧鍥涚被璁惧鐏扮寤烘ā绯荤粺 - 涓婚厤缃?# ============================================
+
+database:
+  host: "${DB_HOST:127.0.0.1}"
+  port: ${DB_PORT:3306}
+  user: "${DB_USER:your_database_user}"
+  password: "${DB_PASS:}"
+  database: "${DB_NAME:your_database_name}"
+  charset: "${DB_CHARSET:utf8mb4}"
+  pool_size: 5
+  max_overflow: 10
+
+# 婧愯〃閰嶇疆
+source:
+  raw_table: "point_data"
+  dwd_table: "dwd_point_data"
+  feature_tables:
+    chp: "features_chp"
+    cwp: "features_cwp"
+    ct: "features_ct"
+    chiller: "features_chiller"
+
+# 鏁版嵁娓呮礂鍙傛暟
+cleaning:
+  resample_freq: "1min"          # 閲嶉噰鏍风矑搴?  max_gap_fill: 3                # 鏈€澶ф彃鍊肩己澶辩偣鏁?  startup_delay_min: 5           # 寮€鏈哄悗鍓旈櫎鏃堕棿(鍒嗛挓)
+  shutdown_buffer_min: 3         # 鍋滄満鍓嶅悗鍓旈櫎鏃堕棿(鍒嗛挓)
+  freq_jump_threshold: 5.0       # 棰戠巼绐佸彉闃堝€?Hz)
+  stale_duration_min: 30         # 甯稿€煎崱姝诲垽瀹氭椂闂?鍒嗛挓)
+
+# 杩愯鐘舵€佽瘑鍒槇鍊?run_detect:
+  pump_freq_threshold: 10.0      # 娉佃繍琛岄鐜囬槇鍊?鍘熷鍊硷紝瀹為檯鑼冨洿0-600)
+  pump_power_threshold: 5        # 娉?濉旇繍琛屽姛鐜囬槇鍊?鍘熷瀵勫瓨鍣ㄥ€硷紝瀹為檯鑼冨洿0-110)
+  tower_freq_threshold: 10.0     # 濉旇繍琛岄鐜囬槇鍊?  chiller_status_on: 1.5         # 鍐锋満杩愯鐘舵€侀槇鍊?>=1.5瑙嗕负杩愯锛屽疄娴?0=鍋?2=杩愯)
+
+# 鐗╃悊甯告暟
+physics:
+  water_density: 1000.0          # 姘村瘑搴?kg/m鲁
+  water_cp: 4.186                # 姘存瘮鐑 kJ/(kg路K)
+
+# LightGBM 榛樿鍙傛暟
+lgbm:
+  n_estimators: 500
+  learning_rate: 0.05
+  max_depth: 6
+  num_leaves: 31
+  min_child_samples: 20
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_alpha: 0.1
+  reg_lambda: 0.1
+  random_state: 42
+  verbosity: -1
+
+# 鏁版嵁闆嗗垝鍒?data_split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# 寮傚父妫€娴嬮槇鍊?anomaly:
+  light_threshold: 0.15          # 杞诲井棰勮鐩稿璇樊
+  severe_threshold: 0.30         # 涓ラ噸寮傚父鐩稿璇樊
+  light_consecutive: 5           # 杩炵画N鐐硅交寰璀?  severe_consecutive: 10         # 杩炵画N鐐逛弗閲嶅紓甯?
+# API 閰嶇疆
+api:
+  host: "${API_HOST:0.0.0.0}"
+  port: ${API_PORT:8900}
+  workers: ${API_WORKERS:2}
+  title: "鏈烘埧鐏扮寤烘ā鎺ㄧ悊鏈嶅姟"
+  version: "0.1.0"
+
+# 璺緞閰嶇疆
+paths:
+  model_dir: "${MODEL_DIR:./model_files}"
+  log_dir: "${LOG_DIR:./logs}"
+  data_dir: "${DATA_DIR:./data}"
+
+

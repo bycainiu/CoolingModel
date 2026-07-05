@@ -1,0 +1,102 @@
+{
+  "freq_ct1": {
+    "min": 0.0,
+    "max": 500.0
+  },
+  "freq_ct2": {
+    "min": 0.0,
+    "max": 500.0
+  },
+  "level_ct1": {
+    "min": -0.00384302,
+    "max": 0.492404
+  },
+  "level_ct2": {
+    "min": -0.00592278,
+    "max": 0.557284
+  },
+  "temp_ct1": {
+    "min": 13.5546,
+    "max": 32.3628
+  },
+  "temp_ct2": {
+    "min": 14.3413,
+    "max": 45.8021
+  },
+  "valve_ct1_ac1": {
+    "min": 0.0,
+    "max": 2.0
+  },
+  "valve_ct1_ac2": {
+    "min": 0.0,
+    "max": 2.0
+  },
+  "valve_ct2_ac1": {
+    "min": 0.0,
+    "max": 2.0
+  },
+  "valve_ct2_ac2": {
+    "min": 0.0,
+    "max": 2.0
+  },
+  "te_cws": {
+    "min": 4.09847,
+    "max": 41.4572
+  },
+  "te_cwr": {
+    "min": 3.05859,
+    "max": 35.7107
+  },
+  "ft_cw": {
+    "min": -2.40527,
+    "max": 553.4344
+  },
+  "te_out": {
+    "min": -10.42,
+    "max": 39.6944
+  },
+  "ht_out": {
+    "min": 6.30256,
+    "max": 100.099
+  },
+  "ts_out": {
+    "min": -11.3152,
+    "max": 29.4585
+  },
+  "run_flag_ct1": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "run_flag_ct2": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "run_count_ct": {
+    "min": 1.0,
+    "max": 2.0
+  },
+  "freq_sum_active": {
+    "min": 193.6,
+    "max": 1000.0
+  },
+  "freq_mean_active": {
+    "min": 193.6,
+    "max": 500.0
+  },
+  "freq_max_active": {
+    "min": 193.6,
+    "max": 500.0
+  },
+  "tower_level_mean": {
+    "min": 0.10923253999999999,
+    "max": 0.4921105
+  },
+  "tower_basin_temp_mean": {
+    "min": 14.13555,
+    "max": 32.627300000000005
+  },
+  "q_rej_proxy": {
+    "min": -4498.1561757455565,
+    "max": 994.0143809009553
+  }
+}
